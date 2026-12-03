@@ -34,9 +34,10 @@ Copy `.env.example` to `.env` and adjust as needed:
 
 ## Deploy on GitHub + Cosmos Cloud
 
-1. Push this repository to GitHub (make sure `main` is your default branch).
-2. The included GitHub Actions workflow verifies the build and publishes `ghcr.io/<your-username>/<repo-name>:latest`.
-3. Copy `.env.example` to `.env` if customizing paths, or deploy `docker-compose.yml` directly in Cosmos Cloud.
+1. Push this repository to GitHub on the `main` branch.
+2. The included GitHub Actions workflow verifies the build and publishes `ghcr.io/buffonijulian/archivervault:latest`.
+3. In GitHub **Packages → archivervault → Package settings**, set visibility to **Public** (or log into `ghcr.io` on your Cosmos host) so Cosmos Cloud can pull the image.
+4. Copy `.env.example` to `.env` if customizing paths, and import `docker-compose.yml` (or the Cosmos JSON from Settings) in Cosmos Cloud.
 
 ## Local Development
 

@@ -4,9 +4,9 @@
 
 services:
   ArchiverVault:
-    build: .
-    # After publishing to GitHub Container Registry, you can swap 'build: .' for:
-    # image: ghcr.io/buffonijulian/archivervault:latest
+    image: ghcr.io/buffonijulian/archivervault:latest
+    # To build locally from source instead of pulling from GHCR, comment 'image:' and uncomment 'build: .':
+    # build: .
     container_name: ArchiverVault
     restart: unless-stopped
     ports:

@@ -26,8 +26,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \\
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY package.json ./
-RUN npm install
+COPY package.json .npmrc* ./
+RUN npm install --legacy-peer-deps
 COPY . .
 RUN npm run build
 
@@ -101,9 +101,9 @@ export function generateCosmosCompose(settings: AppSettings): string {
 
 services:
   ArchiverVault:
-    build: .
-    # Once published via GitHub Actions, you can swap 'build: .' for:
-    # image: ghcr.io/buffonijulian/archivervault:latest
+    image: ghcr.io/buffonijulian/archivervault:latest
+    # To build locally from source instead of pulling from GHCR, uncomment 'build: .':
+    # build: .
     container_name: ArchiverVault
     restart: unless-stopped
     ports:
@@ -148,7 +148,7 @@ export function generateCosmosJson(settings: AppSettings): string {
     services: {
       ArchiverVault: {
         container_name: 'ArchiverVault',
-        build: '.',
+        image: 'ghcr.io/buffonijulian/archivervault:latest',
         environment: [
           'PORT=3000',
           'HOSTNAME=0.0.0.0',
