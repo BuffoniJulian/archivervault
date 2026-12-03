@@ -1,0 +1,6 @@
+{
+  "name": "ArchiverVault",
+  "description": "Self-hosted media archiver with priority plugin routing, cron scheduling, Cookie-Editor JSON vaults, and Cosmos deployment export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
